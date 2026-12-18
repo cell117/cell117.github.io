@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人和校区 · 校园探索</title>
+<link rel="icon" href="/assets/icon-Df2HwHQj.svg"><script type="module" crossorigin src="/assets/index-Bo6I8Amr.js"></script>
+<link rel="stylesheet" crossorigin href="/assets/index-CMb5p6Il.css">
+
+<body><header><b>重庆两江育才中学　/　人和校区</b><small>校园探索　/　08</small></header>
+<main><div id="view"><div class="bar"><button id="walk">▶ 第一人称</button><button id="classes">教室</button><button id="iso" class="active">总览</button><button id="satellite">卫星图方向</button><button id="topview">俯视</button><button id="gateview">校门</button><button id="front">入口</button><button id="teachingView">教学楼</button><button id="links">连廊</button><button id="hallview">球馆剖视</button><button id="tables">架空层</button><button id="lakeview">环形湖</button><button id="courtview">篮球场</button><button id="field">操场</button><button id="flagview">升旗台</button><button id="barview">单杠</button><button id="guides">辅助线</button></div>
+<div id="cutaway" hidden>二层室内篮球场 · 已隐藏上层外墙与屋顶</div><div class="key">▰　楼体　 <span>▰　绿地</span>　 <em>▰　运动区</em>　 ┄　校界</div>
+
+<nav id="tools" aria-label="探索控制">
+<button id="openMap" aria-expanded="false">校园地图　M</button>
+<button id="weather" title="切换晴天、阴天和雨天">晴天</button>
+<button id="timeOfDay" title="切换白天和夜间" aria-pressed="false">白天</button>
+<button id="audio" aria-pressed="false">声音关</button>
+<button id="hideUI" title="隐藏或显示界面 H">隐藏　H</button>
+</nav>
+<div id="explore" hidden>
+<div class="line"><strong>校园导览</strong><button id="closeMap" aria-label="关闭导览">×</button></div>
+<canvas id="plan" aria-label="校园示意图，点选建筑"></canvas>
+<div id="location"></div>
+<select id="destination" aria-label="选择目的地"></select>
+<div id="about"></div>
+<div id="schoolPicker" hidden>
+<div class="line"><select id="schoolFloor" aria-label="教学楼层"></select><select id="schoolRoom" aria-label="示意教室编号"></select><button id="enterClass">直接进入</button></div>
+<div>编号和室内尺寸为示意，按 M 可换教室</div>
+</div>
+<div class="line actions"><button id="route">规划路线</button><button id="inside" hidden>前往室内</button></div>
+</div>
+<div id="direction" hidden><div id="routeInfo"></div><button id="stopRoute" aria-label="结束导航">结束</button></div>
+<button id="interact" hidden></button>
+<div id="hud"><div id="classLocation" hidden></div><button id="leave">← 返回布局</button><button id="lookMode">拖动观察</button><div id="walkHint"></div><label id="fovBox">视野 FOV <input id="fov" type="range" min="50" max="105" value="72" aria-label="第一人称视野"><output id="degrees">72°</output></label><i></i><div class="commands">WASD 移动　Shift 奔跑　空格跳跃　E 交互　R 返回入口</div></div><div class="help">拖动旋转　·　右键平移　·　滚轮缩放　·　点选建筑　·　M 地图</div></div>
+<aside><small>布局校准　/　01</small><h2>空间对象</h2><select aria-label="空间对象"></select><p>● provisional　待完善</p><div id="basis"></div><section></section><div>示意单位，非实测米数。朝向以度计。</div><hr><button id="reset">还原当前对象</button><button id="save">导出布局 JSON ↓</button><footer>修改仅在本页生效。刷新前请导出。</footer></aside></main></body></html>
+
+
+
+
+
