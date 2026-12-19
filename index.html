@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>人和校区 · 校园探索</title>
-<link rel="icon" href="/assets/icon-Df2HwHQj.svg"><script type="module" crossorigin src="/assets/index-Bo6I8Amr.js"></script>
-<link rel="stylesheet" crossorigin href="/assets/index-CMb5p6Il.css">
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>人和校区 · 校园探索</title>
+<link rel="icon" href="/assets/icon-Df2HwHQj.svg"><script type="module" crossorigin src="/assets/index-qp-Kq0Ep.js"></script>
+<link rel="stylesheet" crossorigin href="/assets/index-BULL0riB.css">
 
 <body><header><b>重庆两江育才中学　/　人和校区</b><small>校园探索　/　08</small></header>
 <main><div id="view"><div class="bar"><button id="walk">▶ 第一人称</button><button id="classes">教室</button><button id="iso" class="active">总览</button><button id="satellite">卫星图方向</button><button id="topview">俯视</button><button id="gateview">校门</button><button id="front">入口</button><button id="teachingView">教学楼</button><button id="links">连廊</button><button id="hallview">球馆剖视</button><button id="tables">架空层</button><button id="lakeview">环形湖</button><button id="courtview">篮球场</button><button id="field">操场</button><button id="flagview">升旗台</button><button id="barview">单杠</button><button id="guides">辅助线</button></div>
@@ -27,6 +27,12 @@
 </div>
 <div id="direction" hidden><div id="routeInfo"></div><button id="stopRoute" aria-label="结束导航">结束</button></div>
 <button id="interact" hidden></button>
+<div id="touchPad">
+ <div id="stick" aria-label="移动摇杆"><b></b></div>
+ <button id="dash" aria-pressed="false">奔跑</button>
+ <button id="leap">跳跃</button>
+ <button id="homePos">回入口</button>
+</div>
 <div id="hud"><div id="classLocation" hidden></div><button id="leave">← 返回布局</button><button id="lookMode">拖动观察</button><div id="walkHint"></div><label id="fovBox">视野 FOV <input id="fov" type="range" min="50" max="105" value="72" aria-label="第一人称视野"><output id="degrees">72°</output></label><i></i><div class="commands">WASD 移动　Shift 奔跑　空格跳跃　E 交互　R 返回入口</div></div><div class="help">拖动旋转　·　右键平移　·　滚轮缩放　·　点选建筑　·　M 地图</div></div>
 <aside><small>布局校准　/　01</small><h2>空间对象</h2><select aria-label="空间对象"></select><p>● provisional　待完善</p><div id="basis"></div><section></section><div>示意单位，非实测米数。朝向以度计。</div><hr><button id="reset">还原当前对象</button><button id="save">导出布局 JSON ↓</button><footer>修改仅在本页生效。刷新前请导出。</footer></aside></main></body></html>
 
