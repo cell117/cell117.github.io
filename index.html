@@ -1,42 +1,106 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>人和校区 · 校园探索</title>
-<link rel="icon" href="/assets/icon-Df2HwHQj.svg"><script type="module" crossorigin src="/assets/index-qp-Kq0Ep.js"></script>
-<link rel="stylesheet" crossorigin href="/assets/index-BULL0riB.css">
-
-<body><header><b>重庆两江育才中学　/　人和校区</b><small>校园探索　/　08</small></header>
-<main><div id="view"><div class="bar"><button id="walk">▶ 第一人称</button><button id="classes">教室</button><button id="iso" class="active">总览</button><button id="satellite">卫星图方向</button><button id="topview">俯视</button><button id="gateview">校门</button><button id="front">入口</button><button id="teachingView">教学楼</button><button id="links">连廊</button><button id="hallview">球馆剖视</button><button id="tables">架空层</button><button id="lakeview">环形湖</button><button id="courtview">篮球场</button><button id="field">操场</button><button id="flagview">升旗台</button><button id="barview">单杠</button><button id="guides">辅助线</button></div>
-<div id="cutaway" hidden>二层室内篮球场 · 已隐藏上层外墙与屋顶</div><div class="key">▰　楼体　 <span>▰　绿地</span>　 <em>▰　运动区</em>　 ┄　校界</div>
-
-<nav id="tools" aria-label="探索控制">
-<button id="openMap" aria-expanded="false">校园地图　M</button>
-<button id="weather" title="切换晴天、阴天和雨天">晴天</button>
-<button id="timeOfDay" title="切换白天和夜间" aria-pressed="false">白天</button>
-<button id="audio" aria-pressed="false">声音关</button>
-<button id="hideUI" title="隐藏或显示界面 H">隐藏　H</button>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script id="local-entry">
+if (location.protocol === 'file:') location.replace('./build-local/campus_step7_fixed.html')
+</script>
+<title>重庆两江育才中学（人和校区）· 校园探索</title>
+<link rel="icon" href="/assets/icon-Df2HwHQj.svg">
+  <script type="module" crossorigin src="/assets/index-FI_4MjHd.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/walker-DjbFXaPC.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-DmAjy0pE.css">
+</head>
+<body>
+<div id="loading">正在加载模型…</div>
+<details id="hud">
+  <summary><h1>重庆两江育才中学（人和校区）</h1><span>模型说明</span></summary>
+  <div class="sub">第 5–7 步 · 同学版模型示意 · provisional（待核实）</div>
+  <div class="hint">模型包含 90 间教室和 18 间连廊办公室。启志楼 101 旁有一部电梯，可从车库到五楼。B 宿舍底层有玻璃架空层和球台，楼上五层共放置 242 间六人寝。C 宿舍（志谦楼）按六层、每层 16 间布置，共 96 间六人寝。房间数量和室内布置仍待核实。</div>
+  <div class="hint">选择下方视角查看内外景，拖动旋转，滚轮或双指缩放。在室内视角点“校园自由行走”从当前房间开始。操作与传送面板可以切换地点。</div>
+  <div class="legend">★ 标记同学版新增的场景。“总览”可查看楼名。</div>
+</details>
+<nav id="views" aria-label="切换校园视角">
+  <button data-view="overview">总览</button>
+  <button data-view="gate">校门</button>
+  <button data-view="classroom">101教室</button>
+  <button data-view="classroomRear">教室书架</button>
+  <button data-view="office">连廊办公室</button>
+  <button data-view="lift">启志楼电梯</button>
+  <button data-view="stairs">折返楼梯</button>
+  <button data-view="officeFront">办公室外立面</button>
+  <button data-view="dorm">B宿舍六人寝</button>
+  <button data-view="dormBExt">B宿舍外观</button>
+  <button data-view="dormC">C宿舍六人寝</button>
+  <button data-view="dormCExt">C宿舍外观</button>
+  <button data-view="canteen1">食堂1层</button>
+  <button data-view="canteen2">食堂2层</button>
+  <button data-view="auditorium">礼堂</button>
+  <button data-view="courtyard">格志·达志中庭</button>
+  <button data-view="road">主席台后宣传栏</button>
+  <button data-view="gym">体育馆前</button>
 </nav>
-<div id="explore" hidden>
-<div class="line"><strong>校园导览</strong><button id="closeMap" aria-label="关闭导览">×</button></div>
-<canvas id="plan" aria-label="校园示意图，点选建筑"></canvas>
-<div id="location"></div>
-<select id="destination" aria-label="选择目的地"></select>
-<div id="about"></div>
-<div id="schoolPicker" hidden>
-<div class="line"><select id="schoolFloor" aria-label="教学楼层"></select><select id="schoolRoom" aria-label="示意教室编号"></select><button id="enterClass">直接进入</button></div>
-<div>编号和室内尺寸为示意，按 M 可换教室</div>
+<div id="topBtns">
+  <button id="walkBtn" disabled>校园自由行走</button>
+  <button id="toggleLabels">隐藏标签</button>
 </div>
-<div class="line actions"><button id="route">规划路线</button><button id="inside" hidden>前往室内</button></div>
+<div id="walkHud">
+  <div class="walkHeader">
+    <h2>校园自由行走 · 第一人称</h2>
+    <button id="walkOptions" aria-controls="walkDetails" aria-expanded="false">操作与传送</button>
+    <button id="walkFly">飞行/穿墙：关</button>
+    <button id="walkGate" hidden>打开校门</button>
+    <button id="walkExit">退出行走</button>
+  </div>
+  <div id="walkLocation" class="loc">正在准备校园碰撞…</div>
+  <div id="liftPanel" hidden>
+    <span id="liftStatus" role="status"></span>
+    <button id="liftCall">呼叫电梯 · E</button>
+    <div id="liftKeys" hidden></div>
+  </div>
+  <div id="walkDetails" hidden>
+    <label class="fov">视野 FOV <input id="walkFov" type="range" min="50" max="105" value="72"><output id="walkFovValue" for="walkFov">72°</output></label>
+    <div class="row desktopHelp"><button id="lookMode">拖动观察</button> 点击画面锁定鼠标，按 Esc 释放。未锁定时拖动观察，按 Esc 或 X 退出。</div>
+    <div class="row"><b>WASD</b> 移动 · <b>Shift</b> 奔跑 · <b>空格</b> 跳跃，连按二段跳，长按连跳 · <b>R</b> 返回起点</div>
+    <div class="row">靠近校门按 E 开关大门。在启志楼 101 旁按 E 呼梯，进轿厢后按 1–5 或减号键，可连续选层，亮灯表示已选。停靠时可按 E 开门。上下楼走到半层平台后转向下一段。按 F 切换飞行穿墙，空格上升，C 下降。</div>
+    <div class="row">触屏可切换摇杆和方向键，拖动画面观察，轻点“奔跑”切换速度。</div>
+    <div class="row teleports">
+      <button data-spawn="entrance">入口坡道</button>
+      <button data-spawn="gate">校门下层</button>
+      <button data-spawn="teaching">教学区</button>
+      <button data-spawn="bdorm">B宿舍架空层</button>
+      <button data-spawn="cdorm">C宿舍</button>
+      <button data-spawn="b6">B宿舍6层</button>
+      <button data-spawn="c6">C宿舍6层</button>
+      <button data-spawn="hall">食堂/礼堂前</button>
+      <button data-spawn="canteen1">食堂1F</button>
+      <button data-spawn="canteen2">食堂2F</button>
+      <button data-spawn="auditorium">礼堂</button>
+      <button data-spawn="lift">启志楼电梯</button>
+      <button data-spawn="office">办公室</button>
+    </div>
+  </div>
 </div>
-<div id="direction" hidden><div id="routeInfo"></div><button id="stopRoute" aria-label="结束导航">结束</button></div>
-<button id="interact" hidden></button>
-<div id="touchPad">
- <div id="stick" aria-label="移动摇杆"><b></b></div>
- <button id="dash" aria-pressed="false">奔跑</button>
- <button id="leap">跳跃</button>
- <button id="homePos">回入口</button>
+<div id="walkPad">
+  <div class="movement">
+    <button id="padMode" aria-controls="stick walkArrows">切换方向键</button>
+    <div id="stick" aria-label="移动摇杆"><b></b></div>
+    <div id="walkArrows" hidden>
+      <button class="pk" data-key="KeyW" aria-label="前进">▲</button>
+      <button class="pl" data-key="KeyA" aria-label="向左">◀</button>
+      <button class="pd" data-key="KeyS" aria-label="后退">▼</button>
+      <button class="pr" data-key="KeyD" aria-label="向右">▶</button>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="dash" aria-pressed="false">奔跑</button>
+    <button class="pj" data-key="Space">跳跃</button>
+    <button class="pc" data-key="KeyC" hidden>下降</button>
+  </div>
 </div>
-<div id="hud"><div id="classLocation" hidden></div><button id="leave">← 返回布局</button><button id="lookMode">拖动观察</button><div id="walkHint"></div><label id="fovBox">视野 FOV <input id="fov" type="range" min="50" max="105" value="72" aria-label="第一人称视野"><output id="degrees">72°</output></label><i></i><div class="commands">WASD 移动　Shift 奔跑　空格跳跃　E 交互　R 返回入口</div></div><div class="help">拖动旋转　·　右键平移　·　滚轮缩放　·　点选建筑　·　M 地图</div></div>
-<aside><small>布局校准　/　01</small><h2>空间对象</h2><select aria-label="空间对象"></select><p>● provisional　待完善</p><div id="basis"></div><section></section><div>示意单位，非实测米数。朝向以度计。</div><hr><button id="reset">还原当前对象</button><button id="save">导出布局 JSON ↓</button><footer>修改仅在本页生效。刷新前请导出。</footer></aside></main></body></html>
-
-
-
-
-
+<div id="crosshair"></div>
+<div id="labels"></div>
+<canvas id="c"></canvas>
+</body>
+</html>
