@@ -8,9 +8,9 @@ if (location.protocol === 'file:') location.replace('./build-local/campus_step7_
 </script>
 <title>重庆两江育才中学（人和校区）· 校园探索</title>
 <link rel="icon" href="/assets/icon-Df2HwHQj.svg">
-  <script type="module" crossorigin src="/assets/index-FI_4MjHd.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/walker-DjbFXaPC.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-DmAjy0pE.css">
+  <script type="module" crossorigin src="/assets/index-6P4Zk9Cf.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/walker-D9iqYhni.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-Dfq0VUeJ.css">
 </head>
 <body>
 <div id="loading">正在加载模型…</div>
@@ -47,7 +47,8 @@ if (location.protocol === 'file:') location.replace('./build-local/campus_step7_
 </div>
 <div id="walkHud">
   <div class="walkHeader">
-    <h2>校园自由行走 · 第一人称</h2>
+    <h2>校园漫游</h2>
+    <button id="walkView" title="V 切换第一人称与越肩视角">第一人称 · V</button>
     <button id="walkOptions" aria-controls="walkDetails" aria-expanded="false">操作与传送</button>
     <button id="walkFly">飞行/穿墙：关</button>
     <button id="walkGate" hidden>打开校门</button>
@@ -61,10 +62,12 @@ if (location.protocol === 'file:') location.replace('./build-local/campus_step7_
   </div>
   <div id="walkDetails" hidden>
     <label class="fov">视野 FOV <input id="walkFov" type="range" min="50" max="105" value="72"><output id="walkFovValue" for="walkFov">72°</output></label>
+    <div class="row"><button id="swapShoulder">换肩 Q · 当前右肩</button> V 切换视角。第一人称低头可看见双腿。</div>
+    <div class="row">按 1–9、滚轮或点下方格子拿取物品，1 为空手。G 放下，靠近后按 E 拾取，T 开关手电。电梯内数字键用于选层。按住 Alt 滚动调节视野。</div>
     <div class="row desktopHelp"><button id="lookMode">拖动观察</button> 点击画面锁定鼠标，按 Esc 释放。未锁定时拖动观察，按 Esc 或 X 退出。</div>
-    <div class="row"><b>WASD</b> 移动 · <b>Shift</b> 奔跑 · <b>空格</b> 跳跃，连按二段跳，长按连跳 · <b>R</b> 返回起点</div>
+    <div class="row"><b>WASD</b> 移动 · <b>Shift</b> 奔跑 · 按住 <b>Ctrl</b> 或 <b>C</b> 下蹲慢走 · <b>空格</b> 跳跃，连按二段跳，长按连跳 · <b>R</b> 返回起点</div>
     <div class="row">靠近校门按 E 开关大门。在启志楼 101 旁按 E 呼梯，进轿厢后按 1–5 或减号键，可连续选层，亮灯表示已选。停靠时可按 E 开门。上下楼走到半层平台后转向下一段。按 F 切换飞行穿墙，空格上升，C 下降。</div>
-    <div class="row">触屏可切换摇杆和方向键，拖动画面观察，轻点“奔跑”切换速度。</div>
+    <div class="row">触屏可切换摇杆和方向键，拖动画面观察，轻点“奔跑”切换速度。按住下蹲时暂停奔跑。</div>
     <div class="row teleports">
       <button data-spawn="entrance">入口坡道</button>
       <button data-spawn="gate">校门下层</button>
@@ -95,9 +98,14 @@ if (location.protocol === 'file:') location.replace('./build-local/campus_step7_
   </div>
   <div class="actions">
     <button id="dash" aria-pressed="false">奔跑</button>
+    <button class="crouch" data-key="ControlLeft">按住下蹲</button>
     <button class="pj" data-key="Space">跳跃</button>
     <button class="pc" data-key="KeyC" hidden>下降</button>
   </div>
+</div>
+<div id="inventory">
+  <div class="itemInfo"><span id="heldName" aria-live="polite">空手</span><button id="torch" hidden></button><button id="itemAction" hidden></button></div>
+  <div id="hotbar" role="group" aria-label="随身物品"></div>
 </div>
 <div id="crosshair"></div>
 <div id="labels"></div>
